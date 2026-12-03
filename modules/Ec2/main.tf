@@ -1,7 +1,7 @@
+
 # Find the latest Amazon Linux 2023 AMI
 
 data "aws_ami" "amazon_linux" {
-
   most_recent = true
   owners      = ["amazon"]
 
@@ -19,7 +19,6 @@ data "aws_ami" "amazon_linux" {
 # Create EC2 instance
 
 resource "aws_instance" "this" {
-
   ami           = data.aws_ami.amazon_linux.id
   instance_type = var.instance_type
 
